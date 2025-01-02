@@ -1,0 +1,411 @@
+ /* if sidemenu doesn't work then copy paste overlay from nav.html */
+
+    /* Custom Styles for Navbar */
+
+    /* Adjust Logo */
+#logo12345 img {
+  max-width: 100%;   
+  height: auto;      
+  max-height: 40px;  
+}
+
+    /* Sidebar styles */
+#sidebar_menu {
+  display: none;  
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 250px;
+  height: 100%;
+  background: #f8f9fa;  
+  padding: 15px;
+  z-index: 1050;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease-in-out;
+}
+
+#sidebar_menu.active {
+  display: block;  
+  transform: translateX(0);
+}
+
+#sidebar_menu:not(.active) {
+  transform: translateX(-100%);
+}
+
+#sidebar_menu .btn-signin{
+  padding: 6px 12px;
+  background-color: rgba(181, 245, 181, 0.582);
+  color: #fff;
+}
+#sidebar_menu .btn-signin:hover{
+  background-color: #2ecc70a9;
+}
+
+#sidebar_menu .btn-signup{
+  padding: 6px 12px;
+  background-color: rgba(119, 119, 119, 0.315);
+  color: #fff;
+}
+#sidebar_menu .btn-signup:hover{
+  background-color: #2ecc70a9;
+}
+
+.header-setting h5{
+  font-size: 24px;
+  color: rgb(73, 46, 46);
+}
+
+#content {
+  transition: filter 0.3s ease;
+}
+  
+#content.blur {
+filter: blur(30px);
+pointer-events: none;
+}
+
+  /* Overlay */
+#overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1049; /* Ensure overlay is above the content */
+  transition: opacity 0.3s ease-in-out;
+}
+
+#overlay.active {
+  display: block;
+  opacity: 1;
+}
+
+#overlay:not(.active) {
+  opacity: 0;
+  filter: blur(30px);
+}
+.navbar-toggler {
+border: none;}
+
+@media (max-width: 991px) {
+  #navbar123456 {
+    display: none;
+  }
+}
+  /* Sidebar Menu Styles */
+#sidebar_menu {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 250px;
+  height: 100%;
+  background-color: #4179cead; 
+  color: #fff;
+  padding: 20px;
+  box-shadow: 2px 0 5px rgba(0, 0, 0, 0.2);
+  z-index: 1050;
+  transition: transform 0.3s ease-in-out;
+}
+
+  /* Show sidebar when active */
+#sidebar_menu.active {
+  display: block;
+  transform: translateX(0);
+}
+
+  /* Hide sidebar when not active */
+#sidebar_menu:not(.active) {
+  transform: translateX(-100%);
+}
+
+  /* Close button styling with yellow */
+#sidebar_menu .btn-close-sidebar {
+  background: transparent;
+  border: none;
+  color: #f1c40f; 
+  font-size: 35px;
+  position: absolute; 
+  top: 5px; 
+  right: 15px; 
+  cursor: pointer;
+}
+
+#sidebar_menu .btn-close-sidebar:hover {
+  color: #ff9d00; 
+}
+
+  /* Sidebar menu items styling */
+#sidebar_menu .navbar-nav .nav-item {
+  margin-bottom: 15px;
+}
+
+  /* Anchor (nav-link) styling */
+#sidebar_menu .navbar-nav .nav-link {
+  color: #fff;
+  font-size: 16px;
+  padding: 10px 20px; 
+  display: block;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  border-radius: 5px; 
+}
+
+#sidebar_menu .navbar-nav .nav-link:hover {
+  color: #fff; 
+  background-color: #2ecc70a9;
+}
+
+   
+ #sidebar_menu .header-setting {
+  border-bottom: 1px solid #1285ffc9;
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+}
+
+  
+  /* main section */
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+  
+html, body {
+  overflow-x: hidden;
+}
+
+section{
+  background-color: rgba(255, 255, 255, 0.979);
+}
+section h2{
+  color: #333b36;
+  font: bold 40px Arial;
+}
+
+  
+.hero {
+  background: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRrYa1RQtAcqi_2f2HKWbY2DOKqOpxxP8VwuQ&s') center/cover no-repeat;
+  color: rgb(48, 48, 48);
+  text-align: center;
+  padding: 100px 20px;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+ flex-direction: column;
+}
+  
+.hero h1 {
+  color: rgb(0, 0, 0);
+  font-size: 3rem;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+  
+.hero p {
+  font-size: 1.5rem;
+  margin-bottom: 20px;
+}
+
+.hero .btn {
+  background-color: #4CAF50;
+  padding: 10px 15px;
+  font-size: 18-px;
+  font-weight: 600;
+}
+
+/* .card {
+  border: none;
+  transition: transform 0.3s;
+  background-color: #ff040873;
+  padding: 5px;
+  padding-bottom: 200px;
+  min-height: 280px;
+  max-height: 281px;
+  max-width: 75%;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  margin-bottom: 30px;
+} */
+
+.card-column-news {
+  display: flex;
+  justify-content: center;  
+  align-items: center;     
+  padding: 15px;          
+}
+
+/* Card styling */
+.card-news{
+  border: none;
+  transition: transform 0.3s;
+  background-color: #00ff2248;
+  padding: 5px;
+  padding-bottom: 200px;
+  min-height: 280px;
+  max-height: 281px;
+  max-width: 500px;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  margin-bottom: 30px;
+}
+
+@media (max-width: 768px) {
+  .card-news {
+    max-width: 80%;
+  }
+}
+
+/* feature slider */
+
+.full-card {
+  width: 100%;
+  height: 100%;
+  border: none;
+  overflow: hidden;
+  border-radius: 10px;
+  position: relative;
+  box-shadow: 0 2px 10px rgba(252, 80, 80, 0.377);
+  min-height: 299px;
+  max-height: 300px;
+}
+
+.image-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.image-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  border-radius: 10px;
+  min-height: 299px;
+  max-height: 300px;
+}
+
+.overlay-text {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.5); 
+  color: #fff;
+  text-align: center;
+  border-radius: 10px;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.overlay-text h5 {
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+}
+
+.overlay-text p {
+  font-size: 1rem;
+}
+
+.image-container:hover .overlay-text {
+  opacity: 1;
+}
+
+
+.card-title, .card-text {
+  margin: 0;
+}
+
+#news .card img{
+  min-height: 139px;
+  max-height: 140px;
+}
+
+  
+.card:hover {
+  transform: scale(1.05);
+}
+
+/* olympics banner */
+
+.banner-olympics img{
+  width: 100%;
+}
+
+
+/* Banner Section */
+.banner {
+  background-color: #f02b2f; 
+  color: white;
+  padding: 0; 
+  text-align: center;
+  position: relative;
+}
+
+.banner .content h1 {
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+.banner .content p {
+  font-size: 1.2rem;
+  margin-bottom: 30px;
+}
+#content-banner{
+  padding-bottom: 20px;
+}
+
+/* Buttons */
+#btn-signup-banner {
+  background-color: white;
+  color: black;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  margin-right: 10px;
+  cursor: pointer;
+}
+
+#btn-signup-banner:hover {
+  background-color: #A9E5A4;
+  transition: ease 0.3s;
+}
+
+#btn-signin-banner {
+  background-color: transparent;
+  color: white;
+  border: 2px solid white;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+#btn-signin-banner:hover {
+  background-color:#98E8A4;
+  transition: ease 0.3s;
+}
+
+
+/* Image Container */
+#container-banner-lamp {
+  padding: 0; 
+  margin: 0; 
+}
+
+#banner-lamp {
+  max-width: 100%;
+  height: 100vh;
+  object-fit: cover; 
+  display: block;
+  margin: 0; 
+  position: relative; 
+}
+
