@@ -1,33 +1,352 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101b35">
-<meta name="description" content="A fresh fan-made celebration of sport, athletes and the Olympic spirit.">
-<title>THE GAMES — A celebration of sport</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{--navy:#101b35;--ink:#18233b;--muted:#758097;--paper:#f5f6f8;--lime:#d6ff5f;--blue:#4f6cff;--line:#e6e9ef;--white:#fff}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif}a{color:inherit;text-decoration:none}button{font:inherit}.shell{max-width:1240px;margin:auto;padding:0 34px}.topline{height:34px;background:var(--navy);color:#cbd3e4;font-size:11px;letter-spacing:.13em;text-transform:uppercase;display:flex;align-items:center;justify-content:center}.nav{height:82px;display:flex;align-items:center;justify-content:space-between;background:#fff;padding:0 max(34px,calc((100vw - 1240px)/2));border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}.brand{display:flex;align-items:center;gap:12px;font:700 19px 'Space Grotesk';letter-spacing:-.06em}.mark{display:flex;gap:3px;align-items:center}.mark i{width:9px;height:9px;border-radius:50%;border:2px solid var(--blue);display:block}.mark i:nth-child(2){border-color:#ff9d4d}.mark i:nth-child(3){border-color:#1ba989}.mark i:nth-child(4){border-color:#f0c23c}.navlinks{display:flex;gap:30px;font-size:13px;font-weight:700}.navlinks a{color:#59647a}.navlinks a:hover{color:var(--blue)}.navright{display:flex;align-items:center;gap:12px}.pill{border:0;background:var(--lime);border-radius:99px;padding:12px 18px;font-weight:800;font-size:12px;cursor:pointer}.menu{display:none;background:none;border:0;font-size:24px}.hero{background:var(--navy);color:#fff;overflow:hidden;position:relative}.hero:after{content:'GAMES';position:absolute;font:700 clamp(150px,25vw,340px)/.8 'Space Grotesk';letter-spacing:-.1em;color:rgba(255,255,255,.035);right:-25px;bottom:-35px;pointer-events:none}.hero-inner{min-height:580px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:30px;padding-top:55px;padding-bottom:65px;position:relative;z-index:1}.eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--lime);font-weight:800;display:flex;align-items:center;gap:10px}.eyebrow:before{content:'';width:28px;height:2px;background:var(--lime)}h1{font:700 clamp(54px,7.5vw,98px)/.94 'Space Grotesk';letter-spacing:-.075em;margin:24px 0}.hero p{max-width:450px;color:#b8c2d8;font-size:16px;line-height:1.8}.hero-actions{display:flex;align-items:center;gap:24px;margin-top:32px}.cta{display:inline-flex;align-items:center;gap:15px;background:var(--lime);color:var(--navy);padding:16px 20px;border-radius:5px;font-weight:800;font-size:13px}.textlink{font-size:13px;font-weight:700;color:#dce3f1}.hero-art{position:relative;height:420px;display:flex;align-items:center;justify-content:center}.orb{width:min(390px,75vw);aspect-ratio:1;border-radius:50%;background:linear-gradient(145deg,#e4ff83,#a8d92e 58%,#75a31a);position:relative;box-shadow:0 30px 100px #0006;overflow:hidden}.orb:before{content:'';position:absolute;width:125%;height:45%;border:35px solid rgba(255,255,255,.42);border-radius:50%;transform:rotate(-35deg);top:24%;left:-15%}.orb:after{content:'';position:absolute;width:50%;height:130%;border:30px solid rgba(16,27,53,.12);border-radius:50%;transform:rotate(28deg);left:26%;top:-15%}.athlete{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:190px;filter:drop-shadow(10px 20px 12px #24310b55);z-index:2}.float-card{position:absolute;background:#fff;color:var(--ink);padding:16px 19px;border-radius:8px;box-shadow:0 14px 40px #0003;z-index:3}.float-card strong{display:block;font:700 25px 'Space Grotesk'}.float-card small{color:var(--muted);font-size:10px;letter-spacing:.12em;text-transform:uppercase}.fc-one{top:38px;right:0}.fc-two{bottom:36px;left:0}.section{padding:86px 0}.section-head{display:flex;align-items:end;justify-content:space-between;margin-bottom:32px}.kicker{font-size:10px;letter-spacing:.2em;color:var(--blue);font-weight:800;text-transform:uppercase}.section h2{font:700 clamp(34px,4vw,52px)/1 'Space Grotesk';letter-spacing:-.06em;margin:12px 0 0}.sub{color:var(--muted);font-size:14px;line-height:1.7;max-width:410px}.feature-grid{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:16px}.feature{min-height:300px;border-radius:10px;overflow:hidden;position:relative;padding:25px;display:flex;flex-direction:column;justify-content:space-between;color:white;background:#30436a}.feature:first-child{background:linear-gradient(145deg,#243b6c,#7893d6)}.feature:nth-child(2){background:linear-gradient(145deg,#f08a52,#f8c46c);color:#33251c}.feature:nth-child(3){background:linear-gradient(145deg,#1b8c7b,#8bd6b7);color:#102f2b}.feature .bigemoji{font-size:110px;align-self:flex-end;filter:drop-shadow(0 15px 10px #0002)}.feature h3{font:700 28px 'Space Grotesk';letter-spacing:-.05em;margin:0}.feature p{font-size:12px;opacity:.8;margin:8px 0 0}.feature .number{font-size:10px;letter-spacing:.16em;font-weight:800;opacity:.75}.schedule{background:#fff}.schedule-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:55px}.schedule-copy p{color:var(--muted);line-height:1.8;font-size:14px}.tabs{display:flex;gap:8px;margin-bottom:20px}.tab{border:1px solid var(--line);background:white;border-radius:99px;padding:10px 16px;font-size:11px;font-weight:800;cursor:pointer}.tab.active{background:var(--navy);color:white;border-color:var(--navy)}.event{display:grid;grid-template-columns:70px 1fr auto;align-items:center;gap:15px;padding:18px 0;border-bottom:1px solid var(--line)}.event-time{font:700 17px 'Space Grotesk'}.event-icon{width:42px;height:42px;border-radius:50%;background:#f0f2f7;display:grid;place-items:center;font-size:20px}.event-info strong{font-size:13px}.event-info small{display:block;color:var(--muted);font-size:11px;margin-top:4px}.tag{font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:#5a6b92;background:#eef1f8;padding:7px 9px;border-radius:4px}.athletes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.athlete-card{background:#fff;border-radius:9px;overflow:hidden}.portrait{height:230px;display:grid;place-items:center;font-size:115px;background:linear-gradient(145deg,#e8ecf6,#cdd6e9)}.athlete-card:nth-child(2) .portrait{background:linear-gradient(145deg,#fbe5d9,#f5b99b)}.athlete-card:nth-child(3) .portrait{background:linear-gradient(145deg,#d9f1e8,#9dd8c6)}.athlete-meta{padding:20px}.athlete-meta small{font-size:9px;letter-spacing:.15em;color:var(--blue);font-weight:800;text-transform:uppercase}.athlete-meta h3{font:700 20px 'Space Grotesk';margin:8px 0 4px}.athlete-meta p{font-size:12px;color:var(--muted);margin:0}.quote{background:var(--lime);padding:65px 0}.quote-inner{display:flex;align-items:center;justify-content:space-between;gap:40px}.quote blockquote{font:600 clamp(27px,4vw,46px)/1.18 'Space Grotesk';letter-spacing:-.06em;max-width:760px;margin:0}.quote span{font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}.footer{background:var(--navy);color:white;padding:55px 0 30px}.footer-top{display:flex;justify-content:space-between;gap:30px;padding-bottom:45px}.footer p{color:#aeb9cf;font-size:12px;line-height:1.8;max-width:330px}.footer-links{display:flex;gap:25px;font-size:12px;color:#c8d1e2}.copyright{border-top:1px solid #ffffff20;padding-top:22px;color:#8997b2;font-size:10px;display:flex;justify-content:space-between}.reveal{opacity:0;transform:translateY(20px);transition:.65s ease}.reveal.visible{opacity:1;transform:none}
-@media(max-width:800px){.shell{padding:0 22px}.nav{padding:0 22px}.navlinks{display:none;position:absolute;top:81px;left:0;right:0;background:white;padding:22px;flex-direction:column;gap:20px;border-bottom:1px solid var(--line)}.navlinks.open{display:flex}.navright .pill{display:none}.menu{display:block}.hero-inner{grid-template-columns:1fr;padding-top:55px}.hero-art{height:330px}.orb{width:290px}.athlete{font-size:145px}.feature-grid{grid-template-columns:1fr 1fr}.feature:first-child{grid-column:span 2}.schedule-layout{grid-template-columns:1fr;gap:25px}.athletes{grid-template-columns:1fr 1fr}.quote-inner,.footer-top{align-items:flex-start;flex-direction:column}.quote span{white-space:normal}}@media(max-width:520px){.topline{font-size:9px}.hero-inner{min-height:auto}.hero-art{height:285px}.fc-one{right:-5px}.fc-two{left:-5px}.feature-grid,.athletes{grid-template-columns:1fr}.feature:first-child{grid-column:auto}.feature{min-height:250px}.section{padding:65px 0}.section-head{align-items:flex-start;flex-direction:column;gap:15px}.event{grid-template-columns:55px 1fr auto;gap:9px}.event-time{font-size:14px}.tag{font-size:8px;padding:6px}.copyright{gap:12px;flex-direction:column}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Olympics</title>
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/5.0.0-alpha1/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css">
+  <link href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700,800,900" rel="stylesheet">
+  
+  
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/redesign.css">
 </head>
-<body>
-<div class="topline">A fan-made celebration of sport · One world, countless stories</div>
-<header class="nav"><a class="brand" href="#"><span class="mark"><i></i><i></i><i></i><i></i></span> THE GAMES<span style="color:var(--blue)">.</span></a><nav class="navlinks" id="navlinks"><a href="#sports">SPORTS</a><a href="#schedule">SCHEDULE</a><a href="#athletes">ATHLETES</a><a href="#about">OUR SPIRIT</a></nav><div class="navright"><a class="pill" href="#sports">EXPLORE THE GAMES ↗</a><button class="menu" id="menu" aria-label="Toggle menu">☰</button></div></header>
-<main>
-<section class="hero"><div class="shell hero-inner"><div><div class="eyebrow">Beyond the finish line</div><h1>MORE THAN<br> A GAME.<br><span style="color:var(--lime)">A MOVEMENT.</span></h1><p>Where the world's greatest stories meet. Discover the sports, the people and the moments that remind us what we're capable of.</p><div class="hero-actions"><a class="cta" href="#sports">EXPLORE SPORTS <span>↗</span></a><a class="textlink" href="#about">Discover our spirit ↓</a></div></div><div class="hero-art"><div class="orb"><div class="athlete">🏃🏽</div></div><div class="float-card fc-one"><strong>01:00</strong><small>One world. One dream.</small></div><div class="float-card fc-two"><strong>∞</strong><small>Stories worth cheering for</small></div></div></div></section>
-<section class="section shell reveal" id="sports"><div class="section-head"><div><div class="kicker">Find your moment</div><h2>Every sport has a story.</h2></div><p class="sub">From split-second finishes to moments of pure expression, there's a world of sport waiting to be explored.</p></div><div class="feature-grid"><article class="feature"><div class="number">01 / SPEED & POWER</div><div><div class="bigemoji">🏃🏾‍♀️</div><h3>Track & Field</h3><p>Human potential, measured in heartbeats.</p></div></article><article class="feature"><div class="number">02 / PRECISION</div><div><div class="bigemoji">🏹</div><h3>Archery</h3><p>Focus so sharp, the world falls quiet.</p></div></article><article class="feature"><div class="number">03 / EXPRESSION</div><div><div class="bigemoji">🤸🏻</div><h3>Gymnastics</h3><p>Strength meets the art of movement.</p></div></article></div></section>
-<section class="section schedule" id="schedule"><div class="shell schedule-layout"><div class="schedule-copy reveal"><div class="kicker">The daily line-up</div><h2>Make room<br>for the magic.</h2><p>A sample schedule experience to help you explore the rhythm of competition. Times and events below are illustrative, not an official event timetable.</p></div><div class="reveal"><div class="tabs" role="tablist"><button class="tab active" data-day="today">DAY ONE</button><button class="tab" data-day="tomorrow">DAY TWO</button><button class="tab" data-day="finals">FINALS</button></div><div id="events"></div></div></div></section>
-<section class="section shell reveal" id="athletes"><div class="section-head"><div><div class="kicker">The people behind the podium</div><h2>Meet the spirit of sport.</h2></div><p class="sub">Every athlete carries a story of early mornings, hard choices and the courage to begin again.</p></div><div class="athletes"><article class="athlete-card"><div class="portrait">🏊🏽‍♀️</div><div class="athlete-meta"><small>THE WATER</small><h3>Relentless rhythm.</h3><p>Power, patience and perfect timing.</p></div></article><article class="athlete-card"><div class="portrait">🏀</div><div class="athlete-meta"><small>THE COURT</small><h3>Made together.</h3><p>Trust turns a team into something more.</p></div></article><article class="athlete-card"><div class="portrait">🚴🏿</div><div class="athlete-meta"><small>THE ROAD</small><h3>Keep moving.</h3><p>One more push. One more possibility.</p></div></article></div></section>
-<section class="quote" id="about"><div class="shell quote-inner"><blockquote>“The finish line is a moment.<br>The journey is everything.”</blockquote><span>Our spirit · Faster, higher, stronger, together</span></div></section>
-</main>
-<footer class="footer"><div class="shell"><div class="footer-top"><div><a class="brand" href="#" style="color:white"><span class="mark"><i></i><i></i><i></i><i></i></span> THE GAMES<span style="color:var(--lime)">.</span></a><p>An independent, fan-made front-end concept celebrating sport, human potential and the stories that bring us together.</p></div><div class="footer-links"><a href="#sports">Sports</a><a href="#schedule">Schedule</a><a href="#athletes">Athletes</a><a href="https://github.com/oohhhyyaa1/Olympic-clone">GitHub ↗</a></div></div><div class="copyright"><span>© 2026 THE GAMES. Fan-made concept project.</span><span>Not affiliated with or endorsed by the International Olympic Committee.</span></div></div></footer>
-<script>
-const schedules={today:[['09:00','🏃','Track & Field','Qualifying rounds'],['11:30','🏊','Swimming','Heats'],['14:00','🏹','Archery','Individual rounds'],['17:15','🤸','Gymnastics','Team showcase']],tomorrow:[['08:30','🚴','Cycling','Road events'],['10:45','🏀','Basketball','Group stage'],['13:30','🥋','Judo','Elimination rounds'],['16:00','🏐','Volleyball','Pool play']],finals:[['10:00','🏊','Swimming','Medal session'],['13:00','🤸','Gymnastics','Apparatus finals'],['16:30','🏃','Track & Field','Championship races'],['19:00','🏀','Basketball','Final match']]};
-const events=document.getElementById('events');function render(day){events.innerHTML=schedules[day].map(e=>'<div class="event"><div class="event-time">'+e[0]+'</div><div style="display:flex;align-items:center;gap:13px"><div class="event-icon">'+e[1]+'</div><div class="event-info"><strong>'+e[2]+'</strong><small>'+e[3]+'</small></div></div><span class="tag">Illustrative</span></div>').join('')}
-document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');render(b.dataset.day)}));render('today');
-document.getElementById('menu').addEventListener('click',()=>document.getElementById('navlinks').classList.toggle('open'));document.querySelectorAll('.navlinks a').forEach(a=>a.addEventListener('click',()=>document.getElementById('navlinks').classList.remove('open')));
-const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
-</script>
-</body></html>
+<body >
+  <header>
+    <!-- Overlay for closing sidebar -->
+    <div id="overlay"></div>
+
+    <!-- Secondary Navbar with Sidebar Menu Trigger -->
+    <nav class="navbar navbar-light bg-light">
+        <div class="container-fluid">
+          <!-- Logo -->
+          <a class="navbar-brand text-dark fw-bold" id="logo12345" href="#">
+            <img src="https://colorlib.com/wp/wp-content/uploads/sites/2/olympic-logo-2024.png" alt="">
+          </a>
+          <!-- Button to trigger the sidebar -->
+          <button class="navbar-toggler" type="button" id="sidebarToggleBtn" aria-label="Open sidebar">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+        </div>
+    </nav>
+    
+  
+    <!-- Sidebar Menu -->
+    <div id="sidebar_menu">
+        <!-- Close Button with Icon -->
+        <button class="btn btn-close-sidebar toggle-sidebar">
+            <i class="fa fa-times"></i>
+        </button>
+
+        <div>
+            <div class="header-setting">
+                <h5>Menu</h5>
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="aboutus.html">About us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="history.html">History</a></li>
+                    <li class="nav-item"><a class="nav-link" href="games.html">Games</a></li>
+                    <li class="nav-item"><a class="nav-link" href="athlete.html">Athletes</a></li>
+                    <li class="nav-item"><a class="nav-link" href="news.html">News</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact us</a></li> 
+                </ul>
+            </div>
+        </div>
+        <div class="d-flex align-items-center">
+          <button class="btn btn-signin me-2">
+            <i class="fa-solid fa-user"></i> Sign In
+          </button>
+          <button class="btn btn-signup me-2">
+            <i class="fa-solid fa-user"></i> Login 
+          </button>
+        </div>
+    </div>
+
+
+    
+    <!-- Main Content of the Page -->
+    <div id="content"></div>
+ </header>
+
+  <div id="overlay"></div>
+  <div id="content-body" style="background-color: black;">
+    <!-- Hero Section -->
+    <div class="hero text-center  d-flex align-items-center justify-content-center" style="background: url('https://static.vecteezy.com/system/resources/previews/046/544/746/non_2x/abstract-olympic-border-background-fire-torch-concept-for-olympic-and-sports-games-vector.jpg') center/cover no-repeat; height: 100vh;">
+      <div>
+        <h1 class="display-4">Celebrating Excellence in Sports</h1>
+        <p>Join us in honoring the world's greatest athletes and games.</p>
+        <a href="signin.html" class="btn ">Join Now</a>
+      </div>
+    </div>
+
+    <!-- Features Section -->
+  <section class="py-5">
+      <div class="container">
+        <h2 class="text-center mb-4">Features</h2>
+        <div class="swiper-container">
+         <div class="swiper-wrapper">
+            <!-- Card 1 -->
+            <div class="swiper-slide">
+                <a href="aboutus.html">
+                    <div class="card full-card">
+                        <div class="image-container">
+                            <img src="https://tse1.mm.bing.net/th?id=OIP.7AzMH7vaQp6h_gJ8TXN3HgHaHa&pid=Api" alt="About Us">
+                            <div class="overlay-text">
+                                <h5>About Us</h5>
+                                <p>Learn more about our mission and values.</p>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <!-- Card 2 -->
+            <div class="swiper-slide">
+                <a href="games.html">
+                    <div class="card full-card">
+                        <div class="image-container">
+                            <img src="https://tse3.mm.bing.net/th?id=OIP.K_MnSsInmgvjYpFf0WsNnwAAAA&pid=Api" alt="Games">
+                            <div class="overlay-text">
+                                <h5>Games</h5>
+                                <p>Explore our featured games and events.</p>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <!-- Card 3 -->
+            <div class="swiper-slide">
+                <a href="athlete.html">
+                    <div class="card full-card">
+                        <div class="image-container">
+                            <img src="https://tse3.mm.bing.net/th?id=OIP.v-M7eV3GLJdSRlXje4hMRgHaFG&pid=Api" alt="Athletes">
+                            <div class="overlay-text">
+                                <h5>Athletes</h5>
+                                <p>Meet the talented athletes breaking records.</p>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <!-- Card 4 -->
+            <div class="swiper-slide">
+                <a href="contact.html">
+                    <div class="card full-card">
+                        <div class="image-container">
+                            <img src="https://tse4.mm.bing.net/th?id=OIP.KvLGW2yOiXSIm6jC1hbaAAHaEo&pid=Api" alt="Contact Us">
+                            <div class="overlay-text">
+                                <h5>Contact Us</h5>
+                                <p>Learn more about our mission and values.</p>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <!-- Card 5 -->
+            <div class="swiper-slide">
+                <a href="history.html">
+                    <div class="card full-card">
+                        <div class="image-container">
+                            <img src="https://tse4.mm.bing.net/th?id=OIP._HOW9aadNosZwtf1fiiCpgHaHv&pid=Api" alt="History">
+                            <div class="overlay-text">
+                                <h5>History</h5>
+                                <p>Learn more about our mission and values.</p>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <!-- Card 6
+            <div class="swiper-slide">
+                <a href="faq.html">
+                    <div class="card full-card">
+                        <div class="image-container">
+                            <img src="https://tse3.mm.bing.net/th?id=OIP.VoiyyMd1svJ_NPWSnKYDswHaHa&pid=Api" alt="FAQ">
+                            <div class="overlay-text">
+                                <h5>FAQ's</h5>
+                                <p>Learn more about our mission and values.</p>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div> -->
+            <!-- Card 7 -->
+            <div class="swiper-slide">
+                <a href="gallery.html">
+                    <div class="card full-card">
+                        <div class="image-container">
+                            <img src="https://tse2.mm.bing.net/th?id=OIP.zh5htjhYBERWgIpNEcpTRQHaEL&pid=Api" alt="Gallery">
+                            <div class="overlay-text">
+                                <h5>Gallery</h5>
+                                <p>Explore our gallery of memorable moments.</p>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <!-- Card 8 -->
+            <div class="swiper-slide">
+                <a href="news.html">
+                    <div class="card full-card">
+                        <div class="image-container">
+                            <img src="https://tse2.mm.bing.net/th?id=OIP.FaVfU6biKysxaD4_rxyKQQHaEK&pid=Api" alt="Stats">
+                            <div class="overlay-text">
+                                <h5>News</h5>
+                                <p>Explore the latest News and figures from the Olympics.</p>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+         </div>
+        
+          <!-- Pagination -->
+          <div class="swiper-pagination"></div>
+        </div>
+      </div>
+  </section>
+
+    <!-- olympic banner -->
+     <section class="banner-olympics">
+      <div class="continer-fluid">
+        <img src="https://static.vecteezy.com/system/resources/previews/036/184/785/non_2x/olympics-ring-logo-isolated-on-white-background-summer-olympic-games-paris-2024-header-for-letters-websites-mailing-lists-olympic-games-banner-free-vector.jpg" alt="">
+      </div>
+    </section>
+
+    <!-- Banner -->
+    <section class="banner">
+      <div class="row align-items-center" id="banner-row">
+          <!-- Left Column: Image -->
+          <div class="col-md-6" id="container-banner-lamp">
+              <img id="banner-lamp" 
+                   src="https://img.olympics.com/images/image/private/t_hp_signup/f_auto/v1538355600/primary/lys8hqttmonkqqpo8dmb" 
+                   alt="Banner">
+          </div>
+          <!-- Right Column: Text Content -->
+          <div class="col-md-6">
+              <div class="container">
+                  <div class="content" id="content-banner">
+                      <h1>Personalise your Olympic experience</h1>
+                      <p>
+                          Stay up to date on your favourite sports and athletes. Watch original Olympic films and documentaries. 
+                          Get exclusive stories about your favourite Olympic athletes and sports into your e-mail inbox.
+                      </p>
+                      <div>
+                          <button class="btn" id="btn-signup-banner"><a href="login.html">LogIn</a></button>
+                          <button class="btn" id="btn-signin-banner"><a href="signin.html">Sign In</a></button>
+                      </div>
+                  </div>
+              </div>
+          </div>
+      </div>
+    </section>
+  
+     <!-- News Section -->
+    <section id="news" class="py-5">
+      <div class="container-fluid">
+          <h2 class="text-center mb-4">Latest News</h2>
+          <div class="row">
+              <div class="col-md-3 card-column-news ">
+                  <div class="card card-news">
+                      <img src="https://colorlib.com/wp/wp-content/uploads/sites/2/olympic-logo-2024.png" class="card-img-top" alt="News">
+                      <div class="card-body">
+                          <h5 class="card-title">Breaking News</h5>
+                          <p class="card-text">Stay updated with the latest happenings in sports.</p>
+                      </div>
+                  </div>
+              </div>
+              <div class="col-md-3 card-column-news">
+                  <div class="card card-news">
+                      <img src="https://colorlib.com/wp/wp-content/uploads/sites/2/olympic-logo-2024.png" class="card-img-top" alt="News">
+                      <div class="card-body">
+                          <h5 class="card-title">Upcoming Events</h5>
+                          <p class="card-text">Don't miss the upcoming events and matches.</p>
+                      </div>
+                  </div>
+              </div>
+              <div class="col-md-3 card-column-news">
+                  <div class="card card-news">
+                      <img src="https://colorlib.com/wp/wp-content/uploads/sites/2/olympic-logo-2024.png" class="card-img-top" alt="News">
+                      <div class="card-body">
+                          <h5 class="card-title">Athlete Stories</h5>
+                          <p class="card-text">Read inspiring stories of athletes worldwide.</p>
+                      </div>
+                  </div>
+              </div>
+              <div class="col-md-3 card-column-news">
+                <div class="card card-news">
+                    <img src="https://colorlib.com/wp/wp-content/uploads/sites/2/olympic-logo-2024.png" class="card-img-top" alt="News">
+                    <div class="card-body">
+                        <h5 class="card-title">Athlete Stories</h5>
+                        <p class="card-text">Read inspiring stories of athletes worldwide.</p>
+                    </div>
+                </div>
+            </div>
+          </div>
+      </div>
+    </section>
+
+
+    <!-- athelete slider -->
+    <section id="athletes" class="bg-light py-5">
+       <h2 class="text-center mb-4">Athletes</h2>
+       <div>
+         <div id="athletes_slide"></div>
+        </div>
+    </section>
+    <div id="footer"></div>
+  
+  </div>
+  
+
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/5.0.0-alpha1/js/bootstrap.min.js"></script>
+  <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  
+  
+
+
+  
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+    const swiper = new Swiper('.swiper-container', {
+      slidesPerView: 4,
+      spaceBetween: 30,
+      loop: true,
+      autoplay: {
+        delay: 2000,  
+        disableOnInteraction: false,  // Keeps autoplay running even if the user interacts
+      },
+      breakpoints: {
+        1024: {
+          slidesPerView: 4,
+          spaceBetween: 30,
+        },
+        768: {
+          slidesPerView: 3,
+          spaceBetween: 20,
+        },
+        520: {
+          slidesPerView: 2,
+          spaceBetween: 10,
+        },
+        1: {
+          slidesPerView: 1,
+          spaceBetween: 10,
+        },
+      },
+    });
+  });
+  $(document).ready(function(){
+
+  $("#nav").load("nav.html") ;
+  $("#athletes_slide").load("athlete_slider.html")
+  $("#footer").load("footer.html") ;
+
+});
+  
+  </script>
+  <script src="js/main.js"></script>
+</body>
+</html>
