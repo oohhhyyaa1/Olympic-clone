@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Olympic Gallery</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/redesign.css">
+</head>
+<body class="gallery-page">
+  <main class="container gallery-shell">
+    <a class="back-link" href="index.html">← Back to home</a>
+    <p class="eyebrow">Moments worth remembering</p>
+    <h1>The Olympic gallery</h1>
+    <p class="gallery-intro">A visual celebration of movement, focus and the joy of sport. Select any photograph to view it larger.</p>
+    <div class="gallery-grid">
+      <button class="gallery-tile gallery-wide" type="button" data-image="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=1800&q=90" aria-label="View track athletes"><img src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=1100&q=85" alt="Athletes running on a track"><span>Speed and determination</span></button>
+      <button class="gallery-tile" type="button" data-image="https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=1800&q=90" aria-label="View cyclist"><img src="https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=900&q=85" alt="Cyclist racing on a road"><span>Every second counts</span></button>
+      <button class="gallery-tile" type="button" data-image="https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&fit=crop&w=1800&q=90" aria-label="View sports field"><img src="https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&fit=crop&w=900&q=85" alt="Sports field in daylight"><span>The spirit of the game</span></button>
+      <button class="gallery-tile" type="button" data-image="https://images.unsplash.com/photo-1574629810360-7ef6b4f4f4e3?auto=format&fit=crop&w=1800&q=90" aria-label="View football stadium"><img src="https://images.unsplash.com/photo-1574629810360-7ef6b4f4f4e3?auto=format&fit=crop&w=900&q=85" alt="Football stadium and pitch"><span>A world on one field</span></button>
+      <button class="gallery-tile gallery-wide" type="button" data-image="https://images.unsplash.com/photo-1526676037777-05a232554f77?auto=format&fit=crop&w=1800&q=90" aria-label="View swimming pool"><img src="https://images.unsplash.com/photo-1526676037777-05a232554f77?auto=format&fit=crop&w=1100&q=85" alt="Indoor swimming pool"><span>Precision in motion</span></button>
+    </div>
+  </main>
+  <div class="gallery-lightbox" id="galleryLightbox" role="dialog" aria-modal="true" aria-label="Expanded photograph" hidden>
+    <button class="gallery-close" type="button" aria-label="Close image">×</button>
+    <img src="" alt="Expanded gallery photograph">
+  </div>
+  <script>
+    const lightbox = document.getElementById('galleryLightbox');
+    const lightboxImage = lightbox.querySelector('img');
+    const closeLightbox = () => { lightbox.hidden = true; lightboxImage.src = ''; };
+    document.querySelectorAll('.gallery-tile').forEach(tile => tile.addEventListener('click', () => {
+      lightboxImage.src = tile.dataset.image;
+      lightboxImage.alt = tile.querySelector('img').alt;
+      lightbox.hidden = false;
+    }));
+    lightbox.querySelector('.gallery-close').addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', event => { if (event.target === lightbox) closeLightbox(); });
+    document.addEventListener('keydown', event => { if (event.key === 'Escape') closeLightbox(); });
+  </script>
+</body>
+</html>
