@@ -4,6 +4,7 @@ import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { SafeImage } from "@/components/ui/SafeImage";
 
 export function HeroSection() {
   const reduce = useReducedMotion();
@@ -38,7 +39,7 @@ export function HeroSection() {
           </div>
         </div>
         <div className="relative min-h-[340px] overflow-hidden bg-[#13243a] lg:min-h-full">
-          <img
+          <SafeImage
             src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=2000&q=90"
             alt="Athletes sprinting around an athletics track"
             className="absolute inset-0 h-full w-full object-cover object-center"
