@@ -1,0 +1,1 @@
+The original project used remotely hosted images. The migrated site retains those source URLs in the typed data files and page content. This directory is reserved for locally licensed image assets when available.

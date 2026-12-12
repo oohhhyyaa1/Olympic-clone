@@ -1,22 +1,30 @@
-# Olympic Clone
+# The Games | Olympic Stories
 
-A multi-page Olympic-themed website redesign. The original project content, page structure, navigation, feature carousel, athlete content, game information, about page, contact form, and login/sign-up pages are preserved. The redesign modernizes the visual system, responsive styling, typography, spacing, cards, navigation, and form presentation.
+A multi-page Olympic-themed educational fan project rebuilt with Next.js App Router, React 19, strict TypeScript, Tailwind CSS v4 and accessible interactive components.
 
 ## Live site
 https://oohhhyyaa1.github.io/Olympic-clone/
 
-## Pages
-- Home: `index.html`
-- About: `aboutus.html`
-- History: `history.html`
-- Games: `games.html`
-- Athletes: `athlete.html`
-- News: `news.html`
-- Contact: `contact.html`
-- Login: `login.html`
-- Sign up: `signin.html`
+## Routes
+- Home: /
+- About: /about/
+- History: /history/
+- Games: /games/
+- Athletes: /athletes/
+- News: /news/
+- Gallery: /gallery/
+- Contact: /contact/
+- Login: /login/
+- Sign up: /signin/
 
-## Design approach
-A modern responsive visual layer is provided by `css/redesign.css`. Existing page content and interactions are retained rather than replaced with a new concept. The project remains a static site and can be hosted on GitHub Pages without a build step.
+## Stack
+Next.js App Router, React 19, TypeScript strict mode, Tailwind CSS v4, Radix UI primitives, lucide-react, Motion, Embla Carousel, React Hook Form, Zod and Sonner.
 
-This is an independent educational fan project and is not affiliated with or endorsed by the International Olympic Committee.
+## Development
+Run npm install and npm run dev. Build with npm run build. The GitHub Pages workflow sets GITHUB_PAGES=true, applies /Olympic-clone as the base path and deploys out/.
+
+## Demo forms
+Contact, login, signup and newsletter interactions validate client-side and show feedback. They do not transmit, authenticate or store personal information.
+
+## Project notice
+This is an independent educational fan project and is not affiliated with or endorsed by the International Olympic Committee. Olympic properties and marks belong to their respective owners.
