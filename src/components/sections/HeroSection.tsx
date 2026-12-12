@@ -41,7 +41,7 @@ export function HeroSection() {
         <div className="relative min-h-[340px] overflow-hidden bg-[#13243a] lg:min-h-full">
           <SafeImage
             src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=2000&q=90"
-            alt="Athletes sprinting around an athletics track"
+            alt="Armand Duplantis clears the bar at Athletissima 2026"
             className="absolute inset-0 h-full w-full object-cover object-center"
             fetchPriority="high"
           />
