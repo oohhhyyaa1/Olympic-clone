@@ -24,6 +24,8 @@ jobs:
           node-version: 24
       - name: Prepare lockfile and install dependencies
         run: npm install --package-lock-only --ignore-scripts --legacy-peer-deps && npm ci --legacy-peer-deps
+      - name: Lint project
+        run: npm run lint
       - name: Build static site
         run: npm run build
         env:
