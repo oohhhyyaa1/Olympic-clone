@@ -1,0 +1,1 @@
+import {clsx,type ClassValue} from "clsx";import {twMerge} from "tailwind-merge";export function cn(...inputs:ClassValue[]){return twMerge(clsx(inputs));}export function searchText(value:string,query:string){const q=query.trim().toLowerCase();return !q||value.toLowerCase().includes(q)||q.split(/\s+/).every(p=>value.toLowerCase().includes(p));}

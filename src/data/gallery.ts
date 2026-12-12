@@ -1,0 +1,7 @@
+export interface GalleryItem{id:string;title:string;category:string;image:string;alt:string;aspect?:"portrait"|"landscape"|"square"}
+export const gallery:GalleryItem[]=[
+{id:"track",title:"Speed and determination",category:"Athletics",image:"https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=1800&q=90",alt:"Athletes racing on a track",aspect:"landscape"},
+{id:"cycling",title:"Every second counts",category:"Cycling",image:"https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=1800&q=90",alt:"Cyclist riding on an open road",aspect:"portrait"},
+{id:"field",title:"The spirit of the game",category:"Team sports",image:"https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&fit=crop&w=1800&q=90",alt:"Cricket field during a match",aspect:"landscape"},
+{id:"football",title:"A world on one field",category:"Team sports",image:"https://images.unsplash.com/photo-1574629810360-7ef6b4f4f4e3?auto=format&fit=crop&w=1800&q=90",alt:"Football match on a stadium pitch",aspect:"landscape"},
+{id:"swim",title:"Precision in motion",category:"Aquatics",image:"https://images.unsplash.com/photo-1526676037777-05a232554f77?auto=format&fit=crop&w=1800&q=90",alt:"Competitive swimmer in a pool",aspect:"portrait"}];
