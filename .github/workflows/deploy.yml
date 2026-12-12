@@ -18,6 +18,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
+      - name: Set Git default branch
+        run: git config --global init.defaultBranch master
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
@@ -26,6 +28,13 @@ jobs:
         run: npm install --package-lock-only --ignore-scripts --legacy-peer-deps && npm ci --legacy-peer-deps
       - name: Lint project
         run: npm run lint
+      - name: Restore Next.js build cache
+        uses: actions/cache@v5
+        with:
+          path: .next/cache
+          key: ${{ runner.os }}-nextjs-${{ hashFiles('package.json') }}
+          restore-keys: |
+            ${{ runner.os }}-nextjs-
       - name: Build static site
         run: npm run build
         env:
