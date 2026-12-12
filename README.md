@@ -23,6 +23,10 @@ Next.js App Router, React 19, TypeScript strict mode, Tailwind CSS v4, Radix UI 
 ## Development
 Run npm install and npm run dev. Build with npm run build. The GitHub Pages workflow sets GITHUB_PAGES=true, applies /Olympic-clone as the base path and deploys out/.
 
+## Continuous integration
+
+GitHub Actions installs dependencies with npm ci, runs ESLint, builds the static export, and deploys the generated out/ directory to GitHub Pages. The workflow uses Node.js 24 and caches the Next.js build output.
+
 ## Demo forms
 Contact, login, signup and newsletter interactions validate client-side and show feedback. They do not transmit, authenticate or store personal information.
 
