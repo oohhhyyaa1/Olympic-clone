@@ -28,6 +28,8 @@ jobs:
         run: npm install --package-lock-only --ignore-scripts --legacy-peer-deps && npm ci --legacy-peer-deps
       - name: Lint project
         run: npm run lint
+      - name: Typecheck project
+        run: npm run typecheck
       - name: Restore Next.js build cache
         uses: actions/cache@v5
         with:
