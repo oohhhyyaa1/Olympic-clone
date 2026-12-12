@@ -23,7 +23,7 @@ jobs:
         with:
           node-version: 22
       - name: Prepare lockfile and install dependencies
-        run: npm install --package-lock-only --ignore-scripts && npm ci
+        run: npm install --package-lock-only --ignore-scripts --legacy-peer-deps && npm ci --legacy-peer-deps
       - name: Build static site
         run: npm run build
         env:
