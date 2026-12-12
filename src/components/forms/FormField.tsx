@@ -1,0 +1,1 @@
+import type {ReactNode} from "react";export function FormField({label,error,children}:{label:string;error?:string;children:ReactNode}){return <div className="space-y-2"><label className="text-sm font-bold">{label}</label>{children}{error&&<p role="alert" className="text-xs text-crimson">{error}</p>}</div>;}
