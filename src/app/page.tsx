@@ -58,7 +58,7 @@ export default function HomePage() {
       </section>
       <section className="relative isolate overflow-hidden bg-[#0b1728] py-16 text-white sm:py-24">
         <div className="absolute inset-y-0 right-0 -z-10 w-full opacity-35 lg:w-1/2">
-          <img src="https://images.unsplash.com/photo-1530549387789-4c1017266635?auto=format&fit=crop&w=1600&q=85" alt="" className="h-full w-full object-cover" loading="lazy" />
+          <SafeImage src="https://images.unsplash.com/photo-1530549387789-4c1017266635?auto=format&fit=crop&w=1600&q=85" alt="" className="h-full w-full object-cover" loading="lazy" />
         </div>
         <div className="shell grid gap-10 lg:grid-cols-2 lg:items-center">
           <div><p className="eyebrow text-primary">Make it yours</p><h2 className="display mt-3 max-w-xl text-5xl sm:text-6xl">Personalise your Olympic experience.</h2></div>
