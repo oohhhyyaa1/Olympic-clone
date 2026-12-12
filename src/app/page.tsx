@@ -1,1 +1,81 @@
-import Link from "next/link";import {ArrowUpRight} from "lucide-react";import {HeroSection} from "@/components/sections/HeroSection";import {BentoGames} from "@/components/sections/BentoGames";import {AthleteCarousel} from "@/components/sections/AthleteCarousel";import {news} from "@/data/news";import {Badge} from "@/components/ui/badge";export default function HomePage(){return <><HeroSection/><section className="section-pad shell"><div className="mb-8"><p className="eyebrow">Discover the movement</p><h2 className="display mt-3 text-5xl">Explore every <span className="text-cobalt">angle.</span></h2></div><div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{[{title:"About Us",copy:"Learn more about our mission and values.",href:"/about/",image:"https://tse1.mm.bing.net/th?id=OIP.7AzMH7vaQp6h_gJ8TXN3HgHaHa&pid=Api"},{title:"Games",copy:"Explore featured Games and events.",href:"/games/",image:"https://tse3.mm.bing.net/th?id=OIP.K_MnSsInmgvjYpFf0WsNnwAAAA&pid=Api"},{title:"Athletes",copy:"Meet the talented athletes breaking records.",href:"/athletes/",image:"https://tse3.mm.bing.net/th?id=OIP.v-M7eV3GLJdSRlXje4hMRgHaFG&pid=Api"},{title:"Contact Us",copy:"Get in touch with our project.",href:"/contact/",image:"https://tse4.mm.bing.net/th?id=OIP.KvLGW2yOiXSIm6jC1hbaAAHaEo&pid=Api"},{title:"History",copy:"Explore Olympic milestones and heritage.",href:"/history/",image:"https://tse4.mm.bing.net/th?id=OIP._HOW9aadNosZwtf1fiiCpgHaHv&pid=Api"},{title:"FAQ",copy:"Find answers to common Olympic questions.",href:"/contact/",image:"https://tse3.mm.bing.net/th?id=OIP.VoiyyMd1svJ_NPWSnKYDswHaHa&pid=Api"},{title:"Gallery",copy:"Browse memorable sporting moments.",href:"/gallery/",image:"https://tse2.mm.bing.net/th?id=OIP.zh5htjhYBERWgIpNEcpTRQHaEL&pid=Api"},{title:"Stats",copy:"Explore records, hosts and Olympic facts.",href:"/games/",image:"https://tse2.mm.bing.net/th?id=OIP.FaVfU6biKysxaD4_rxyKQQHaEK&pid=Api"}].map(item=><Link key={item.title} href={item.href} className="group rounded-2xl border border-border bg-card p-6 transition hover:-translate-y-1 hover:shadow-lg"><img src={item.image} alt={item.title} className="mb-4 h-32 w-full rounded-xl object-cover"/><p className="display text-2xl">{item.title}</p><p className="mt-2 text-sm leading-6 text-muted-foreground">{item.copy}</p><span className="mt-5 inline-flex items-center gap-2 text-xs font-bold text-cobalt">Explore <ArrowUpRight size={14}/></span></Link>)}</div></section><BentoGames/><AthleteCarousel/><section className="section-pad shell"><div className="mb-10 flex items-end justify-between gap-4"><div><p className="eyebrow">Latest stories</p><h2 className="display mt-3 text-5xl sm:text-6xl">Beyond the <span className="text-cobalt">scoreboard.</span></h2></div><Link href="/news/" className="inline-flex items-center gap-2 text-sm font-bold">All stories <ArrowUpRight size={16}/></Link></div><div className="grid gap-5 md:grid-cols-3">{news.map(story=><article key={story.id} className="group overflow-hidden rounded-3xl border border-border bg-card"><div className="overflow-hidden"><img src={story.image} alt={story.title} className="h-56 w-full object-cover transition duration-700 group-hover:scale-105"/></div><div className="p-6"><Badge>{story.category}</Badge><h3 className="mt-4 text-xl font-extrabold">{story.title}</h3><p className="mt-3 text-sm leading-7 text-muted-foreground">{story.excerpt}</p><Link href="/news/" className="mt-5 inline-flex items-center gap-2 text-sm font-bold hover:text-cobalt">Read story <ArrowUpRight size={15}/></Link></div></article>)}</div></section><section className="section-pad bg-muted/60"><div className="shell grid gap-8 md:grid-cols-[.8fr_1.2fr] md:items-center"><div><img src="https://static.vecteezy.com/system/resources/previews/036/184/785/non_2x/olympics-ring-logo-isolated-on-white-background-summer-olympic-games-paris-2024-header-for-letters-websites-mailing-lists-olympic-games-banner-free-vector.jpg" alt="Olympic rings banner" className="mb-5 max-h-24 w-auto rounded-xl object-contain"/><p className="eyebrow">Make it yours</p><h2 className="display mt-3 text-5xl">Personalise your Olympic experience.</h2></div><div className="grid gap-4 sm:grid-cols-3"><img src="https://img.olympics.com/images/image/private/t_hp_signup/f_auto/v1538355600/primary/lys8hqttmonkqqpo8dmb" alt="Olympic experience banner" className="col-span-full max-h-44 w-full rounded-2xl object-cover"/><p className="rounded-2xl border border-border bg-card p-5 text-sm leading-6">Stay up to date on your favourite sports and athletes.</p><p className="rounded-2xl border border-border bg-card p-5 text-sm leading-6">Discover original films and documentaries.</p><p className="rounded-2xl border border-border bg-card p-5 text-sm leading-6">Get stories about athletes and sports in your inbox.</p></div></div></section><section className="shell pb-20"><div className="relative overflow-hidden rounded-[2rem] bg-charcoal px-7 py-14 text-white sm:px-14 sm:py-20"><div className="absolute -right-20 -top-28 size-80 rounded-full border-[48px] border-white/5"/><p className="eyebrow text-primary">Your Olympic journey starts here</p><h2 className="display mt-4 max-w-3xl text-5xl sm:text-7xl">Find the story that moves you.</h2><div className="mt-8 flex flex-wrap gap-3"><Link href="/history/" className="rounded-full bg-primary px-6 py-3 text-sm font-extrabold text-charcoal">Explore the history</Link><Link href="/gallery/" className="rounded-full border border-white/30 px-6 py-3 text-sm font-bold">View the gallery</Link></div></div></section></>;}
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import { HeroSection } from "@/components/sections/HeroSection";
+import { BentoGames } from "@/components/sections/BentoGames";
+import { AthleteCarousel } from "@/components/sections/AthleteCarousel";
+import { news } from "@/data/news";
+import { Badge } from "@/components/ui/badge";
+
+const discoveryCards = [
+  { title: "About Us", copy: "The mission, values and people behind the Olympic movement.", href: "/about/", image: "https://upload.wikimedia.org/wikipedia/commons/a/a7/Olympic_flag.svg", alt: "Olympic flag with the five rings" },
+  { title: "Games", copy: "Explore host cities, iconic editions and unforgettable events.", href: "/games/", image: "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=1000&q=85", alt: "Paris skyline and Eiffel Tower" },
+  { title: "Athletes", copy: "Meet the competitors who push the limits of human potential.", href: "/athletes/", image: "https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=1000&q=85", alt: "Athletes racing on a track" },
+  { title: "Contact Us", copy: "Questions, ideas or feedback? Get in touch with the project.", href: "/contact/", image: "https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=1000&q=85", alt: "Football stadium ready for competition" },
+  { title: "History", copy: "Discover the milestones that shaped more than a century of sport.", href: "/history/", image: "https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=1000&q=85", alt: "Historic architecture in Athens" },
+  { title: "News & Stories", copy: "Read athlete journeys, sporting insight and Olympic heritage.", href: "/news/", image: "https://images.unsplash.com/photo-1521412644187-c49fa049e84d?auto=format&fit=crop&w=1000&q=85", alt: "Fans celebrating at a sporting event" },
+];
+
+export default function HomePage() {
+  return (
+    <>
+      <HeroSection />
+      <section id="discover" className="section-pad shell">
+        <div className="mb-9 text-center">
+          <p className="eyebrow">Discover the movement</p>
+          <h2 className="display mt-3 text-5xl sm:text-6xl">Explore every <span className="text-cobalt">angle.</span></h2>
+        </div>
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {discoveryCards.map((item) => (
+            <Link key={item.title} href={item.href} className="group overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+              <div className="h-52 overflow-hidden bg-muted p-0">
+                <img src={item.image} alt={item.alt} className={"h-full w-full transition duration-700 group-hover:scale-105 " + (item.title === "About Us" ? "object-contain bg-[#f3f5f7] p-8" : "object-cover")} loading="lazy" />
+              </div>
+              <div className="p-5">
+                <p className="display text-2xl">{item.title}</p>
+                <p className="mt-2 min-h-12 text-sm leading-6 text-muted-foreground">{item.copy}</p>
+                <span className="mt-4 inline-flex items-center gap-2 text-xs font-extrabold text-cobalt">Explore <ArrowUpRight size={14} /></span>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
+      <BentoGames />
+      <AthleteCarousel />
+      <section className="section-pad shell">
+        <div className="mb-10 flex items-end justify-between gap-4">
+          <div><p className="eyebrow">Latest stories</p><h2 className="display mt-3 text-5xl sm:text-6xl">Beyond the <span className="text-cobalt">scoreboard.</span></h2></div>
+          <Link href="/news/" className="inline-flex items-center gap-2 text-sm font-bold">All stories <ArrowUpRight size={16} /></Link>
+        </div>
+        <div className="grid gap-5 md:grid-cols-3">
+          {news.map((story) => (
+            <article key={story.id} className="group overflow-hidden rounded-3xl border border-border bg-card">
+              <div className="overflow-hidden"><img src={story.image} alt={story.title} className="h-56 w-full object-cover transition duration-700 group-hover:scale-105" loading="lazy" /></div>
+              <div className="p-6"><Badge>{story.category}</Badge><h3 className="mt-4 text-xl font-extrabold">{story.title}</h3><p className="mt-3 text-sm leading-7 text-muted-foreground">{story.excerpt}</p><Link href="/news/" className="mt-5 inline-flex items-center gap-2 text-sm font-bold hover:text-cobalt">Read story <ArrowUpRight size={15} /></Link></div>
+            </article>
+          ))}
+        </div>
+      </section>
+      <section className="relative isolate overflow-hidden bg-[#0b1728] py-16 text-white sm:py-24">
+        <div className="absolute inset-y-0 right-0 -z-10 w-full opacity-35 lg:w-1/2">
+          <img src="https://images.unsplash.com/photo-1530549387789-4c1017266635?auto=format&fit=crop&w=1600&q=85" alt="" className="h-full w-full object-cover" loading="lazy" />
+        </div>
+        <div className="shell grid gap-10 lg:grid-cols-2 lg:items-center">
+          <div><p className="eyebrow text-primary">Make it yours</p><h2 className="display mt-3 max-w-xl text-5xl sm:text-6xl">Personalise your Olympic experience.</h2></div>
+          <div className="grid gap-4 sm:grid-cols-3">
+            <p className="rounded-2xl border border-white/15 bg-white/5 p-5 text-sm leading-6 backdrop-blur">Stay up to date on your favourite sports and athletes.</p>
+            <p className="rounded-2xl border border-white/15 bg-white/5 p-5 text-sm leading-6 backdrop-blur">Discover original films and documentaries.</p>
+            <p className="rounded-2xl border border-white/15 bg-white/5 p-5 text-sm leading-6 backdrop-blur">Get stories about athletes and sports in your inbox.</p>
+          </div>
+        </div>
+      </section>
+      <section className="shell py-16 sm:py-20">
+        <div className="relative overflow-hidden rounded-[2rem] bg-charcoal px-7 py-14 text-white sm:px-14 sm:py-20">
+          <div className="absolute -right-20 -top-28 size-80 rounded-full border-[48px] border-white/5" />
+          <p className="eyebrow text-primary">Your Olympic journey starts here</p>
+          <h2 className="display mt-4 max-w-3xl text-5xl sm:text-7xl">Find the story that moves you.</h2>
+          <div className="mt-8 flex flex-wrap gap-3"><Link href="/history/" className="rounded-full bg-primary px-6 py-3 text-sm font-extrabold text-charcoal">Explore the history</Link><Link href="/gallery/" className="rounded-full border border-white/30 px-6 py-3 text-sm font-bold">View the gallery</Link></div>
+        </div>
+      </section>
+    </>
+  );
+}
