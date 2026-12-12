@@ -5,6 +5,7 @@ import { BentoGames } from "@/components/sections/BentoGames";
 import { AthleteCarousel } from "@/components/sections/AthleteCarousel";
 import { news } from "@/data/news";
 import { Badge } from "@/components/ui/badge";
+import { SafeImage } from "@/components/ui/SafeImage";
 
 const discoveryCards = [
   { title: "About Us", copy: "The mission, values and people behind the Olympic movement.", href: "/about/", image: "https://upload.wikimedia.org/wikipedia/commons/a/a7/Olympic_flag.svg", alt: "Olympic flag with the five rings" },
@@ -28,7 +29,7 @@ export default function HomePage() {
           {discoveryCards.map((item) => (
             <Link key={item.title} href={item.href} className="group overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl">
               <div className="h-52 overflow-hidden bg-muted p-0">
-                <img src={item.image} alt={item.alt} className={"h-full w-full transition duration-700 group-hover:scale-105 " + (item.title === "About Us" ? "object-contain bg-[#f3f5f7] p-8" : "object-cover")} loading="lazy" />
+                <SafeImage src={item.image} alt={item.alt} className={"h-full w-full transition duration-700 group-hover:scale-105 " + (item.title === "About Us" ? "object-contain bg-[#f3f5f7] p-8" : "object-cover")} loading="lazy" />
               </div>
               <div className="p-5">
                 <p className="display text-2xl">{item.title}</p>
@@ -49,7 +50,7 @@ export default function HomePage() {
         <div className="grid gap-5 md:grid-cols-3">
           {news.map((story) => (
             <article key={story.id} className="group overflow-hidden rounded-3xl border border-border bg-card">
-              <div className="overflow-hidden"><img src={story.image} alt={story.title} className="h-56 w-full object-cover transition duration-700 group-hover:scale-105" loading="lazy" /></div>
+              <div className="overflow-hidden"><SafeImage src={story.image} alt={story.title} className="h-56 w-full object-cover transition duration-700 group-hover:scale-105" loading="lazy" /></div>
               <div className="p-6"><Badge>{story.category}</Badge><h3 className="mt-4 text-xl font-extrabold">{story.title}</h3><p className="mt-3 text-sm leading-7 text-muted-foreground">{story.excerpt}</p><Link href="/news/" className="mt-5 inline-flex items-center gap-2 text-sm font-bold hover:text-cobalt">Read story <ArrowUpRight size={15} /></Link></div>
             </article>
           ))}

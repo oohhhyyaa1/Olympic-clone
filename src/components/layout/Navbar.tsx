@@ -15,7 +15,7 @@ export function Navbar() {
         <Link href="/" aria-label="Olympic Stories home" className="flex shrink-0 items-center">
           <img src="https://upload.wikimedia.org/wikipedia/commons/a/a7/Olympic_flag.svg" alt="Olympic rings" className="h-11 w-20 object-contain" />
         </Link>
-        <nav aria-label="Main navigation" className="hidden items-center gap-0.5 xl:flex">
+        <nav aria-label="Main navigation" className="hidden items-center gap-0.5 lg:flex">
           {navigation.map((item) => {
             const active = path === (item.href === "/" ? "/" : item.href.replace(/\/$/, ""));
             return <Link key={item.href} href={item.href} aria-current={active ? "page" : undefined} className={"rounded-full px-3 py-2 text-[11px] font-extrabold uppercase tracking-wide transition hover:text-[#f5b51b] " + (active ? "text-[#f5b51b]" : "text-white/80")}>{item.label}</Link>;
