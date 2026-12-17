@@ -1,6 +1,25 @@
-export interface Athlete{id:string;slug:string;name:string;country:string;countryCode:string;sport:string;medals:{gold:number;silver:number;bronze:number};bio:string;image:string;featured?:boolean}
-export const athletes:Athlete[]=[
-{id:"lindsey-vonn",slug:"lindsey-vonn",name:"Lindsey Vonn",country:"United States",countryCode:"US",sport:"Alpine skiing",medals:{gold:0,silver:0,bronze:1},bio:"One of the greatest alpine ski racers in history, Lindsey Vonn won a bronze medal in the women's downhill at the 2010 Winter Olympics in Vancouver.",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Lindsey_Vonn_%28USA%29_2024.jpg/960px-Lindsey_Vonn_%28USA%29_2024.jpg",featured:true},
-{id:"rafael-nadal",slug:"rafael-nadal",name:"Rafael Nadal",country:"Spain",countryCode:"ES",sport:"Tennis",medals:{gold:2,silver:0,bronze:0},bio:"The legendary Spanish tennis player won men's singles gold at Beijing 2008 and men's doubles gold with Marc López at Rio 2016.",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Rafael_Nadal_en_2024.jpg/960px-Rafael_Nadal_en_2024.jpg",featured:true},
-{id:"simone-biles",slug:"simone-biles",name:"Simone Biles",country:"United States",countryCode:"US",sport:"Artistic gymnastics",medals:{gold:4,silver:1,bronze:2},bio:"A gymnastics legend with seven Olympic medals: four gold, one silver and two bronze. Her athleticism and difficulty have reshaped the sport.",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Simone_Biles_Worlds_2026.jpg/960px-Simone_Biles_Worlds_2026.jpg",featured:true},
-{id:"armand-duplantis",slug:"armand-duplantis",name:"Armand Duplantis",country:"Sweden",countryCode:"SE",sport:"Athletics · Pole vault",medals:{gold:1,silver:0,bronze:0},bio:"The Swedish pole vault star won Olympic gold at Tokyo 2020, clearing 6.02 metres in the competition.",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Armand_Duplantis_jumping_at_the_Wanda_Diamond_League_Athletissima_athletics_competition._09.jpg/960px-Armand_Duplantis_jumping_at_the_Wanda_Diamond_League_Athletissima_athletics_competition._09.jpg",featured:true}];
+import { photos, type Photo } from "./photos";
+
+export interface Athlete {
+  id: string; slug: string; name: string; country: string; sport: string;
+  medals: { gold: number; silver: number; bronze: number };
+  bio: string; image: string;
+}
+
+const athlete = (slug: string, name: string, country: string, sport: string, [gold, silver, bronze]: [number, number, number], photo: Photo, bio: string): Athlete =>
+  ({ id: slug, slug, name, country, sport, medals: { gold, silver, bronze }, image: photo.src, bio });
+
+export const athletes: Athlete[] = [
+  athlete("johannes-klaebo", "Johannes Klæbo", "Norway", "Cross-country skiing", [11, 1, 1], photos.klaebo, "Klæbo won all six men's cross-country events at Milano Cortina 2026, taking his career total to 11 Olympic golds."),
+  athlete("simone-biles", "Simone Biles", "United States", "Artistic gymnastics", [7, 2, 2], photos.biles, "Biles has 11 Olympic medals, including three golds from her 2024 comeback in Paris. Several skills in the code of points carry her name."),
+  athlete("leon-marchand", "Léon Marchand", "France", "Swimming", [4, 0, 1], photos.marchand, "Marchand became the face of Paris 2024 with four individual golds, each in Olympic record time."),
+  athlete("katie-ledecky", "Katie Ledecky", "United States", "Swimming", [9, 4, 1], photos.ledecky, "The greatest distance swimmer of her era, Ledecky has won gold at four Games in a row from London 2012 to Paris 2024."),
+  athlete("armand-duplantis", "Armand Duplantis", "Sweden", "Athletics", [2, 0, 0], photos.duplantis, "The pole vault champion of Tokyo 2020 and Paris 2024, where he closed the night with a world record of 6.25 metres."),
+  athlete("alysa-liu", "Alysa Liu", "United States", "Figure skating", [2, 0, 0], photos.liu, "After stepping away from skating and returning, Liu won the women's singles and the team event at Milano Cortina 2026."),
+  athlete("usain-bolt", "Usain Bolt", "Jamaica", "Athletics", [8, 0, 0], photos.bolt, "Bolt won the 100m and 200m at three straight Games, from Beijing 2008 to Rio 2016."),
+  athlete("michael-phelps", "Michael Phelps", "United States", "Swimming", [23, 3, 2], photos.phelps, "The most decorated Olympian in history, with 28 medals."),
+  athlete("eliud-kipchoge", "Eliud Kipchoge", "Kenya", "Athletics", [2, 1, 1], photos.kipchoge, "A back-to-back Olympic marathon champion who first won an Olympic medal on the track in 2004."),
+  athlete("neeraj-chopra", "Neeraj Chopra", "India", "Athletics", [1, 1, 0], photos.chopra, "Chopra's javelin gold in Tokyo was India's first Olympic title in athletics. He added silver in Paris."),
+  athlete("arshad-nadeem", "Arshad Nadeem", "Pakistan", "Athletics", [1, 0, 0], photos.nadeem, "Nadeem threw an Olympic record 92.97 metres in Paris to win Pakistan's first individual Olympic athletics gold."),
+  athlete("rafael-nadal", "Rafael Nadal", "Spain", "Tennis", [2, 0, 0], photos.nadal, "Singles gold at Beijing 2008 and doubles gold with Marc López at Rio 2016."),
+];

@@ -1,7 +1,20 @@
-export interface GalleryItem{id:string;title:string;category:string;image:string;alt:string;aspect?:"portrait"|"landscape"|"square"}
-export const gallery:GalleryItem[]=[
-{id:"track",title:"Speed and determination",category:"Athletics",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Armand_Duplantis_jumping_at_the_Wanda_Diamond_League_Athletissima_athletics_competition._09.jpg/960px-Armand_Duplantis_jumping_at_the_Wanda_Diamond_League_Athletissima_athletics_competition._09.jpg",alt:"Armand Duplantis clears the bar at Athletissima 2026",aspect:"landscape"},
-{id:"cycling",title:"Every second counts",category:"Cycling",image:"https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=1800&q=90",alt:"Cyclist riding on an open road",aspect:"portrait"},
-{id:"basketball",title:"The spirit of the team",category:"Team sports",image:"https://images.unsplash.com/photo-1519861531473-9200262188bf?auto=format&fit=crop&w=1800&q=90",alt:"Basketball players competing on court",aspect:"landscape"},
-{id:"football",title:"A world on one field",category:"Team sports",image:"https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1800&q=90",alt:"Football stadium ready for a match",aspect:"landscape"},
-{id:"swim",title:"Precision in motion",category:"Aquatics",image:"https://images.unsplash.com/photo-1530549387789-4c1017266635?auto=format&fit=crop&w=1800&q=90",alt:"Competitive swimmer racing through a pool",aspect:"portrait"},{id:"simone-biles-worlds-2026",title:"Simone Biles at Worlds 2026",category:"Gymnastics",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Simone_Biles_Worlds_2026.jpg/960px-Simone_Biles_Worlds_2026.jpg",alt:"Simone Biles at the 2026 World Artistic Gymnastics Championships",aspect:"portrait"}];
+import { photos, type Photo } from "./photos";
+
+export interface GalleryItem { id: string; title: string; category: string; image: string; alt: string }
+
+const item = (id: string, category: string, title: string, photo: Photo): GalleryItem => ({ id, category, title, image: photo.src, alt: title });
+
+export const gallery: GalleryItem[] = [
+  item("ceremony", "Ceremonies", "Opening night in Rio", photos.ceremony),
+  item("gymnastics", "Summer", "Gymnastics podium, Paris", photos.gymnastics),
+  item("vault", "Summer", "Duplantis over the bar", photos.duplantis),
+  item("ski", "Winter", "Downhill in Bormio", photos.ski),
+  item("steeple", "Summer", "Steeplechase in Paris", photos.steeplechase),
+  item("cauldron", "Ceremonies", "The Milan cauldron", photos.cauldron),
+  item("swim", "Summer", "Racing in the Paris pool", photos.swimming),
+  item("liu", "Winter", "Alysa Liu on Olympic ice", photos.liu),
+  item("velodrome", "Summer", "Inside the velodrome", photos.velodrome),
+  item("curling", "Winter", "Curling in Cortina", photos.curling),
+  item("breaking", "Summer", "Breaking", photos.breaking),
+  item("closing", "Ceremonies", "Closing night in Paris", photos.closing),
+];

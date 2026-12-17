@@ -1,5 +1,28 @@
 "use client";
-import Link from "next/link";import {useForm} from "react-hook-form";import {zodResolver} from "@hookform/resolvers/zod";import {z} from "zod";import {toast} from "sonner";import {ArrowUpRight,Trophy} from "lucide-react";import {footerLinks} from "@/data/navigation";
-const schema=z.object({email:z.email("Enter a valid email address.")});type Values=z.infer<typeof schema>;
-function StoreBadge({kind}:{kind:"apple"|"google"}){return <a href={kind==="apple"?"https://www.apple.com/app-store/":"https://play.google.com/store"} target="_blank" rel="noreferrer" aria-label={kind==="apple"?"App Store":"Google Play"} className="flex h-10 w-[135px] shrink-0 items-center justify-center gap-2 rounded-lg border border-white/25 bg-[#070b12] px-2 text-white"><span className="text-lg">{kind==="apple"?"":"▶"}</span><span className="text-left leading-tight"><span className="block text-[8px]">{kind==="apple"?"Download on the":"GET IT ON"}</span><span className="block text-[12px] font-bold">{kind==="apple"?"App Store":"Google Play"}</span></span></a>}
-export function Footer(){const {register,handleSubmit,formState:{errors}}=useForm<Values>({resolver:zodResolver(schema)});const submit=()=>toast.success("Thanks for subscribing!",{description:"This is a static demo. No email has been stored or sent."});return <footer className="border-t border-border bg-card"><div className="shell grid gap-10 py-14 sm:gap-12 md:grid-cols-2 lg:grid-cols-[1.1fr_.9fr_1fr_1fr] md:py-20"><div><Link href="/" className="inline-flex items-center gap-2"><span className="grid size-10 place-items-center rounded-full bg-primary text-charcoal"><Trophy/></span><span className="display text-2xl">THE GAMES</span></Link><p className="mt-5 max-w-sm text-sm leading-7 text-muted-foreground">Stories of ambition, achievement and the moments that bring sport and people together.</p></div><div><p className="eyebrow">Explore</p><div className="mt-5 grid grid-cols-2 gap-x-5 gap-y-3">{footerLinks.map(link=><Link key={link.href} href={link.href} className="min-h-11 text-sm font-semibold text-muted-foreground hover:text-cobalt">{link.label}</Link>)}</div></div><div><p className="eyebrow">More to explore</p><div className="mt-5 grid grid-cols-2 gap-x-4 gap-y-2 text-sm font-semibold text-muted-foreground">{[["Replays & Highlights","/games/"],["Olympic TV Channel","/games/"],["Live Events","/games/"],["Original Series","/news/"],["Corporate News","/news/"],["Podcast Topics","/news/"],["Sports","/games/"],["Museum","/about/"],["Shop","/about/"],["Privacy Policy","/about/"],["Terms of Service","/about/"]].map(([label,href])=><Link key={label} href={href} className="min-h-11">{label}</Link>)}</div><div className="mt-5 flex flex-wrap items-center gap-3"><StoreBadge kind="apple"/><StoreBadge kind="google"/></div></div><div><p className="eyebrow">Stay in the loop</p><h2 className="display mt-3 text-3xl">Stories worth following.</h2><form onSubmit={handleSubmit(submit)} className="mt-5"><div className="flex gap-2"><input {...register("email")} type="email" placeholder="Your email address" aria-label="Email address" className="min-w-0 flex-1 rounded-full border border-border bg-background px-4 py-3 text-sm outline-none focus:border-cobalt"/><button className="grid size-12 shrink-0 place-items-center rounded-full bg-primary text-charcoal" aria-label="Subscribe"><ArrowUpRight/></button></div>{errors.email&&<p className="mt-2 text-xs text-crimson">{errors.email.message}</p>}<p className="mt-2 text-xs text-muted-foreground">Demo subscription only. No data is transmitted.</p></form></div></div><div className="shell border-t border-border py-6"><p className="text-xs leading-6 text-muted-foreground">This is an independent educational fan project and is not affiliated with or endorsed by the International Olympic Committee. Olympic properties and marks belong to their respective owners.</p><p className="mt-2 text-xs text-muted-foreground">Languages shown in the original navigation: English · Français · Español</p><p className="mt-2 text-xs text-muted-foreground">© {new Date().getFullYear()} The Games · Educational project</p></div></footer>;}
+
+import Link from "next/link";
+import { Trophy } from "lucide-react";
+import { motion } from "motion/react";
+import { footerLinks } from "@/data/navigation";
+
+export function Footer() {
+  return (
+    <footer className="border-t border-border bg-card">
+      <div className="shell grid gap-10 py-14 md:grid-cols-[1.4fr_1fr] md:py-20">
+        <div>
+          <Link href="/" className="inline-flex items-center gap-2"><span className="grid size-10 place-items-center rounded-full bg-primary text-charcoal"><Trophy /></span><span className="display text-2xl">The Games</span></Link>
+          <p className="mt-5 max-w-sm text-sm leading-7 text-muted-foreground">Stories of ambition, achievement and the moments that bring sport and people together.</p>
+        </div>
+        <div>
+          <p className="eyebrow">Explore</p>
+          <div className="mt-5 grid grid-cols-2 gap-x-5 gap-y-3">{footerLinks.map((link) => <Link key={link.href} href={link.href} className="min-h-11 text-sm font-semibold text-muted-foreground hover:text-cobalt">{link.label}</Link>)}</div>
+        </div>
+      </div>
+      <motion.p aria-hidden initial={{ fontVariationSettings: '"wdth" 50' }} whileInView={{ fontVariationSettings: '"wdth" 150' }} transition={{ duration: 1.6, ease: "easeOut" }} className="display overflow-hidden whitespace-nowrap text-center text-[11.5vw] leading-none text-cobalt dark:text-primary">The Games</motion.p>
+      <div className="shell border-t border-border py-6">
+        <p className="text-xs leading-6 text-muted-foreground">This is an independent educational fan project and is not affiliated with or endorsed by the International Olympic Committee. Olympic properties and marks belong to their respective owners.</p>
+        <p className="mt-2 text-xs text-muted-foreground">© {new Date().getFullYear()} The Games · Educational project</p>
+      </div>
+    </footer>
+  );
+}

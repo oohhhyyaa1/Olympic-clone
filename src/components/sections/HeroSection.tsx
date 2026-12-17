@@ -1,56 +1,43 @@
 "use client";
 
 import Link from "next/link";
-import { motion, useReducedMotion } from "motion/react";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
+import dynamic from "next/dynamic";
+import { motion, useMotionValueEvent, useScroll, useSpring, useTransform } from "motion/react";
+import { useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { SafeImage } from "@/components/ui/SafeImage";
+
+const ParticleField = dynamic(() => import("@/components/three/ParticleField"), { ssr: false });
+
+const beats = [
+  { title: "Five rings", text: "Every four years the world meets in one place. Scroll to carry the story forward.", href: "/about/", action: "Why it matters" },
+  { title: "One flame", text: "Lit in Olympia and carried by hand, it has led the way into every modern stadium since 1936.", href: "/history/", action: "Walk the history" },
+  { title: "Every nation", text: "Athletes from more than 200 teams, one start line and the same rules for all of them.", href: "/athletes/", action: "Meet the athletes" },
+  { title: "Next stop", text: "Los Angeles opens its third Summer Games on 14 July 2028.", href: "/games/", action: "See the host cities" },
+];
 
 export function HeroSection() {
-  const reduce = useReducedMotion();
+  const ref = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
+  const stage = useTransform(scrollYProgress, [0, 0.12, 0.32, 0.45, 0.65, 0.78, 0.94, 1], [0, 0, 1, 1, 2, 2, 3, 3]);
+  const smooth = useSpring(scrollYProgress, { stiffness: 90, damping: 24 });
+  const stretch = useTransform(smooth, [0, 0.33, 0.66, 1], ['"wdth" 62', '"wdth" 118', '"wdth" 72', '"wdth" 130']);
+  const [index, setIndex] = useState(0);
+  useMotionValueEvent(stage, "change", (v) => setIndex(Math.round(v)));
+  const beat = beats[index];
 
   return (
-    <section className="relative isolate overflow-hidden bg-[#f4f6f8] text-[#101828]">
-      <div className="grid min-h-[620px] lg:min-h-[690px] lg:grid-cols-[.88fr_1.12fr]">
-        <div className="relative z-10 flex items-center py-20 sm:py-24">
-          <div className="shell w-full lg:ml-auto lg:mr-0 lg:w-[min(100%,42rem)] lg:pl-8 lg:pr-12">
-            <motion.div initial={reduce ? false : { opacity: 0, y: 22 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .65 }}>
-              <p className="mb-6 flex items-center gap-3 text-xs font-extrabold uppercase tracking-[.22em] text-[#344054]">
-                <span className="h-px w-10 bg-[#f5a800]" /> Celebrating excellence in sports
-              </p>
-              <h1 className="display max-w-3xl text-[clamp(3.8rem,7vw,7.4rem)] leading-[.88]">
-                Beyond the <span className="text-[#d89b22]">finish</span> line.
-              </h1>
-              <p className="mt-8 max-w-lg text-base leading-8 text-[#475467] sm:text-lg">
-                Join us in honouring the world’s greatest athletes, the Games that unite us and the stories that inspire generations.
-              </p>
-              <div className="mt-9 flex flex-wrap gap-3">
-                <Button asChild size="lg" className="bg-[#101828] text-white hover:bg-[#0081c8]">
-                  <Link href="/games/">Explore Games <ArrowUpRight size={17} /></Link>
-                </Button>
-                <Button asChild variant="outline" size="lg" className="border-[#98a2b3] bg-white/70 text-[#101828] hover:bg-white">
-                  <Link href="/athletes/">Meet the athletes</Link>
-                </Button>
-              </div>
-              <a href="#discover" className="mt-12 inline-flex items-center gap-3 text-[10px] font-extrabold uppercase tracking-[.2em] text-[#667085]">
-                <ArrowDown size={15} /> Scroll to explore
-              </a>
-            </motion.div>
-          </div>
+    <section ref={ref} className="relative h-[420vh] bg-charcoal text-white">
+      <div className="sticky top-0 h-svh overflow-hidden">
+        <div className="absolute inset-0 bg-[radial-gradient(90%_70%_at_70%_45%,#2a2314_0%,transparent_70%)]" />
+        <ParticleField stage={stage} />
+        <div className="shell pointer-events-none relative flex h-full flex-col justify-end pb-24 lg:justify-center lg:pb-0">
+          <motion.div key={index} initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }} className="max-w-xl">
+            <motion.h1 style={{ fontVariationSettings: stretch }} className="display text-[clamp(3.5rem,9vw,8.5rem)] leading-[.86]">{beat.title}</motion.h1>
+            <p className="mt-6 max-w-md text-base leading-8 text-white/85 sm:text-lg">{beat.text}</p>
+            <Button asChild size="lg" className="pointer-events-auto mt-7 bg-primary text-charcoal hover:bg-white"><Link href={beat.href}>{beat.action}</Link></Button>
+          </motion.div>
         </div>
-        <div className="relative min-h-[340px] overflow-hidden bg-[#13243a] lg:min-h-full">
-          <SafeImage
-            src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=2000&q=90"
-            alt="Armand Duplantis clears the bar at Athletissima 2026"
-            className="absolute inset-0 h-full w-full object-cover object-center"
-            fetchPriority="high"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#f4f6f8]/20 via-transparent to-[#071323]/20" />
-          <div className="absolute bottom-7 right-7 flex items-center gap-2 rounded-full border border-white/30 bg-[#101828]/55 px-4 py-2 text-xs font-bold text-white backdrop-blur-md">
-            <span className="size-2 rounded-full bg-[#f5a800]" /> The spirit of competition
-          </div>
-          <div className="pointer-events-none absolute -bottom-28 -left-20 size-72 rounded-full border-[28px] border-[#f5a800]/80" />
-        </div>
+        <motion.div aria-hidden style={{ scaleX: scrollYProgress }} className="absolute inset-x-0 bottom-0 h-2 origin-left bg-gradient-to-r from-[#c5c9d1] via-primary to-crimson" />
       </div>
     </section>
   );

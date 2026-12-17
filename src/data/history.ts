@@ -1,7 +1,16 @@
-export interface HistoryMilestone{id:string;year:string;era:string;title:string;description:string;image?:string}
-export const history:HistoryMilestone[]=[
-{id:"1896",year:"1896",era:"Origins",title:"The modern Games begin",description:"Athens hosts the first modern Olympic Games, reviving an international celebration of sport."},
-{id:"1924",year:"1924",era:"Origins",title:"A winter tradition takes shape",description:"Chamonix hosts the first Olympic Winter Games and establishes a new chapter in Olympic history."},
-{id:"1960",year:"1960",era:"Global reach",title:"A wider global audience",description:"Television brings Olympic competition into homes worldwide, connecting fans with athletes and events."},
-{id:"2008",year:"2008",era:"Global reach",title:"A landmark in Beijing",description:"Beijing hosts a major showcase of sport and international participation, including memorable record-breaking performances."},
-{id:"2020",year:"2020",era:"Modern era",title:"Resilience in Tokyo",description:"After a historic postponement, the Tokyo 2020 Olympic Games take place in 2021."}];
+export interface HistoryMilestone { id: string; year: string; era: string; title: string; description: string }
+
+const m = (year: string, era: string, title: string, description: string): HistoryMilestone => ({ id: year, year, era, title, description });
+
+export const history: HistoryMilestone[] = [
+  m("1896", "Origins", "The modern Games begin", "Athens hosts the first modern Olympics, championed by Pierre de Coubertin."),
+  m("1900", "Origins", "Women compete", "The second modern Games, in Paris, are the first to include women athletes."),
+  m("1924", "Origins", "Winter gets its own Games", "Chamonix hosts the first Olympic Winter Games."),
+  m("1936", "Global reach", "Owens in Berlin", "Jesse Owens wins four golds and the torch relay makes its first appearance."),
+  m("1960", "Global reach", "The first Paralympics", "Rome hosts the Games now recognised as the first Paralympics."),
+  m("1964", "Global reach", "Asia hosts", "Tokyo brings the Games to Asia and broadcasts events by satellite."),
+  m("1994", "Modern era", "A new winter cycle", "Lillehammer moves the Winter Games onto their own four-year rhythm."),
+  m("2016", "Modern era", "The Refugee Team", "The first Refugee Olympic Team competes in Rio."),
+  m("2024", "Modern era", "Parity in Paris", "Places for athletes are split equally between women and men."),
+  m("2025", "Modern era", "A new president", "Kirsty Coventry becomes the first woman, and first African, to lead the IOC."),
+];

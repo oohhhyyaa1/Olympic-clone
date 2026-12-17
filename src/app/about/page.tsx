@@ -1,1 +1,53 @@
-import {SafeImage} from "@/components/ui/SafeImage";import type {Metadata} from "next";import {HeartHandshake,Medal,ShieldCheck,Globe2,Target,Users} from "lucide-react";export const metadata:Metadata={title:"About"};const values=[{icon:Target,title:"Excellence",text:"A commitment to giving our best, learning through effort and celebrating the pursuit of progress."},{icon:Users,title:"Friendship",text:"Sport creates connections across cultures, communities and generations."},{icon:ShieldCheck,title:"Respect",text:"Fair play, inclusion and respect for every person are essential to sport."}];export default function AboutPage(){return <><section className="relative overflow-hidden bg-charcoal py-24 text-white sm:py-32"><div className="shell"><p className="eyebrow text-primary">Our purpose</p><h1 className="display mt-5 max-w-4xl text-3xl leading-[1] sm:text-5xl lg:text-6xl">Sport has the power to <span className="text-primary">bring us together.</span></h1><p className="mt-8 max-w-2xl text-base leading-8 text-white/70">Welcome to our Olympics-themed platform. We celebrate Olympic sports, determination, sportsmanship, unity and the stories that inspire people everywhere.</p></div></section><section className="section-pad shell grid gap-12 md:grid-cols-2"><div><p className="eyebrow">Our mission</p><h2 className="display mt-3 text-5xl">More than a medal.</h2></div><div className="space-y-5 text-sm leading-8 text-muted-foreground"><p>Our mission is to celebrate the history and spirit of the Olympic Games, highlight remarkable athletes and make the values of sport accessible to everyone.</p><p>We aim to educate people about Olympic history and significance, inspire future athletes through perseverance and success stories, and promote global unity through appreciation of diverse cultures.</p><p>This independent educational fan project brings together stories, milestones and imagery from the world of sport.</p></div></section><section className="section-pad bg-muted/60"><div className="shell"><p className="eyebrow">What guides us</p><h2 className="display mt-3 text-5xl">The Olympic values.</h2><div className="mt-9 grid gap-4 md:grid-cols-3">{values.map(v=><article key={v.title} className="rounded-3xl border border-border bg-card p-8"><v.icon size={30} className="text-cobalt"/><h3 className="display mt-7 text-3xl">{v.title}</h3><p className="mt-3 text-sm leading-7 text-muted-foreground">{v.text}</p></article>)}</div></div></section><section className="section-pad shell"><p className="eyebrow">A global movement</p><div className="mt-6 grid gap-5 sm:grid-cols-3"><div className="rounded-2xl border border-border p-7"><Globe2 className="text-cobalt"/><p className="display mt-4 text-4xl">Global</p><p className="mt-2 text-sm text-muted-foreground">Athletes and fans from around the world.</p></div><div className="rounded-2xl border border-border p-7"><Medal className="text-primary"/><p className="display mt-4 text-4xl">Every sport</p><p className="mt-2 text-sm text-muted-foreground">Different disciplines, one shared stage.</p></div><div className="rounded-2xl border border-border p-7"><HeartHandshake className="text-emerald"/><p className="display mt-4 text-4xl">One spirit</p><p className="mt-2 text-sm text-muted-foreground">Respect, friendship and excellence.</p></div></div></section><section className="section-pad shell"><p className="eyebrow">Meet our legends</p><h2 className="display mt-3 text-5xl">People who shaped the movement.</h2><div className="mt-9 grid gap-5 md:grid-cols-3"><article className="overflow-hidden rounded-3xl border border-border bg-card"><SafeImage src="https://th.bing.com/th/id/OIP.yCO6k7DfsmVi-_5kBsw_ogAAAA?rs=1&pid=ImgDetMain" alt="Pierre de Coubertin" className="h-64 w-full object-cover"/><div className="p-6"><h3 className="display text-2xl">Pierre de Coubertin</h3><p className="mt-2 text-sm text-muted-foreground">Founder of the modern Olympics.</p></div></article><article className="overflow-hidden rounded-3xl border border-border bg-card"><SafeImage src="https://th.bing.com/th/id/OIP.HUX2zIzHgiLSEmWobpBfbgHaHa?rs=1&pid=ImgDetMain" alt="Juan Antonio Samaranch" className="h-64 w-full object-cover"/><div className="p-6"><h3 className="display text-2xl">Juan Antonio Samaranch</h3><p className="mt-2 text-sm text-muted-foreground">IOC President, 1980 to 2001.</p></div></article><article className="overflow-hidden rounded-3xl border border-border bg-card"><SafeImage src="https://img.olympicchannel.com/images/image/private/t_social_share_thumb/f_auto/primary/aohmx8ttaxp1g01xrca5" alt="Thomas Bach" className="h-64 w-full object-cover"/><div className="p-6"><h3 className="display text-2xl">Thomas Bach</h3><p className="mt-2 text-sm text-muted-foreground">IOC President at the time the original page was written.</p></div></article></div></section></>;}
+import type { Metadata } from "next";
+import { ShieldCheck, Target, Users } from "lucide-react";
+import { PageHero } from "@/components/motion/PageHero";
+import { Reveal } from "@/components/motion/Reveal";
+import { SafeImage } from "@/components/ui/SafeImage";
+import { photos } from "@/data/photos";
+
+export const metadata: Metadata = { title: "About" };
+
+const values = [
+  { icon: Target, title: "Excellence", text: "Giving your best and measuring progress against yourself as much as against others." },
+  { icon: Users, title: "Friendship", text: "Sport builds connections across cultures, languages and generations." },
+  { icon: ShieldCheck, title: "Respect", text: "Fair play, inclusion and respect for every person who takes part." },
+];
+const people = [
+  { name: "Pierre de Coubertin", role: "Led the revival of the Games in 1896.", photo: photos.coubertin },
+  { name: "Juan Antonio Samaranch", role: "IOC President, 1980 to 2001.", photo: photos.samaranch },
+  { name: "Thomas Bach", role: "IOC President, 2013 to 2025.", photo: photos.bach },
+  { name: "Kirsty Coventry", role: "Olympic swimming champion and IOC President since 2025.", photo: photos.coventry },
+];
+
+export default function AboutPage() {
+  return (
+    <>
+      <PageHero title="Sport has the power to bring us together." text="An independent fan project that tells the story of the Olympic Games through its athletes, cities and turning points." photo={photos.cauldron} />
+      <section className="section-pad shell">
+        <h2 className="display mt-3 text-5xl">The Olympic values.</h2>
+        <div className="mt-9 grid gap-4 md:grid-cols-3">
+          {values.map((v, i) => (
+            <Reveal key={v.title} delay={i * 0.1}>
+              <article className="h-full rounded-3xl border border-border bg-card p-8"><v.icon size={30} className="text-cobalt" /><h3 className="display mt-7 text-3xl">{v.title}</h3><p className="mt-3 text-sm leading-7 text-muted-foreground">{v.text}</p></article>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+      <section className="section-pad bg-muted/60">
+        <div className="shell">
+          <h2 className="display mt-3 text-5xl">People who shaped it.</h2>
+          <div className="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {people.map((p, i) => (
+              <Reveal key={p.name} delay={i * 0.08}>
+                <article className="group h-full overflow-hidden rounded-3xl border border-border bg-card">
+                  <div className="overflow-hidden"><SafeImage src={p.photo.src} alt={p.name} className="h-72 w-full object-cover object-top transition duration-700 group-hover:scale-110" loading="lazy" /></div>
+                  <div className="p-6"><h3 className="display text-2xl">{p.name}</h3><p className="mt-2 text-sm text-muted-foreground">{p.role}</p></div>
+                </article>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}

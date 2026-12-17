@@ -1,12 +1,22 @@
-export interface OlympicGame{id:string;slug:string;title:string;year:number;season:"Summer"|"Winter";city:string;country:string;description:string;image:string;sportsCount?:number}
-export const games:OlympicGame[]=[
-{id:"athens-1896",slug:"athens-1896",title:"Athens 1896",year:1896,season:"Summer",city:"Athens",country:"Greece",description:"The first modern Olympic Games revived an international sporting tradition in the birthplace of the ancient Olympics.",image:"https://upload.wikimedia.org/wikipedia/commons/e/e6/Panathenaic_stadium_in_Athens.jpg",sportsCount:9},
-{id:"berlin-1936",slug:"berlin-1936",title:"Berlin 1936",year:1936,season:"Summer",city:"Berlin",country:"Germany",description:"Jesse Owens delivered a landmark performance, winning four gold medals.",image:"https://upload.wikimedia.org/wikipedia/commons/8/86/Bundesarchiv_B_145_Bild-P017184%2C_Berlin%2C_Olympiade%2C_Stadion.jpg"},
-{id:"tokyo-1964",slug:"tokyo-1964",title:"Tokyo 1964",year:1964,season:"Summer",city:"Tokyo",country:"Japan",description:"The first Olympic Games held in Asia introduced judo and volleyball to the programme.",image:"https://images.unsplash.com/photo-1536098561742-ca998e48cbcc?auto=format&fit=crop&w=1200&q=85"},
-{id:"moscow-1980",slug:"moscow-1980",title:"Moscow 1980",year:1980,season:"Summer",city:"Moscow",country:"USSR",description:"The first Summer Olympics held in Eastern Europe.",image:"https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1200&q=85"},
-{id:"beijing-2008",slug:"beijing-2008",title:"Beijing 2008",year:2008,season:"Summer",city:"Beijing",country:"China",description:"A memorable edition featuring record-breaking performances from Michael Phelps.",image:"https://images.unsplash.com/photo-1508804185872-d7badad00f7d?auto=format&fit=crop&w=1200&q=85"},
-{id:"tokyo-2020",slug:"tokyo-2020",title:"Tokyo 2020",year:2021,season:"Summer",city:"Tokyo",country:"Japan",description:"The Games took place in 2021 after a historic postponement during the COVID-19 pandemic.",image:"https://images.unsplash.com/photo-1536098561742-ca998e48cbcc?auto=format&fit=crop&w=1200&q=85"},
-{id:"paris-2024",slug:"paris-2024",title:"Paris 2024",year:2024,season:"Summer",city:"Paris",country:"France",description:"The Summer Games returned to Paris one century after the city last hosted in 1924.",image:"https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=1200&q=85"},
-{id:"milano-cortina-2026",slug:"milano-cortina-2026",title:"Milano Cortina 2026",year:2026,season:"Winter",city:"Milano & Cortina",country:"Italy",description:"The Winter Games return to Italy, with events spread across the northern regions.",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Milano_Cortina_2026_-_Milano_-_Piazza_del_Duomo.jpg/1280px-Milano_Cortina_2026_-_Milano_-_Piazza_del_Duomo.jpg"},
-{id:"la-2028",slug:"la-2028",title:"Los Angeles 2028",year:2028,season:"Summer",city:"Los Angeles",country:"United States",description:"Los Angeles is set to host the Summer Olympics for a third time.",image:"https://images.unsplash.com/photo-1534190760961-74e8c1c5c3da?auto=format&fit=crop&w=1200&q=85"},
-{id:"brisbane-2032",slug:"brisbane-2032",title:"Brisbane 2032",year:2032,season:"Summer",city:"Brisbane",country:"Australia",description:"The Olympic Games are set to arrive in Queensland for the first time.",image:"https://images.unsplash.com/photo-1523482580672-f109ba8cb9be?auto=format&fit=crop&w=1200&q=85"},{id:"future-2036",slug:"future-2036",title:"2036 Olympic Games",year:2036,season:"Summer",city:"TBD",country:"To be determined",description:"A potential return to Asia or Europe was under consideration in the original project content.",image:"https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=1200&q=85"},{id:"future-2040",slug:"future-2040",title:"2040 Olympic Games",year:2040,season:"Summer",city:"TBD",country:"To be determined",description:"The future host city was listed as yet to be determined in the original project content.",image:"https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=1200&q=85"}];
+import { photos, type Photo } from "./photos";
+
+export interface OlympicGame {
+  id: string; slug: string; title: string; year: number; season: "Summer" | "Winter";
+  city: string; country: string; description: string; image: string;
+}
+
+const game = (slug: string, year: number, season: OlympicGame["season"], city: string, country: string, photo: Photo, description: string): OlympicGame =>
+  ({ id: slug, slug, title: `${city} ${year}`, year, season, city, country, image: photo.src, description });
+
+export const games: OlympicGame[] = [
+  game("athens-1896", 1896, "Summer", "Athens", "Greece", photos.athens, "The first modern Games, with the marble Panathenaic Stadium as their centrepiece."),
+  game("berlin-1936", 1936, "Summer", "Berlin", "Germany", photos.berlin, "Jesse Owens won four gold medals in a Games staged under the Nazi regime."),
+  game("tokyo-1964", 1964, "Summer", "Tokyo", "Japan", photos.tokyo64, "The first Games held in Asia, introducing judo and volleyball."),
+  game("moscow-1980", 1980, "Summer", "Moscow", "USSR", photos.moscow, "The first Games in Eastern Europe, held amid a wide international boycott."),
+  game("beijing-2008", 2008, "Summer", "Beijing", "China", photos.beijing, "The Bird's Nest saw Bolt's world records while Phelps won eight golds in the pool."),
+  game("tokyo-2020", 2021, "Summer", "Tokyo", "Japan", photos.tokyo2020, "Held a year late and largely without spectators because of the pandemic."),
+  game("paris-2024", 2024, "Summer", "Paris", "France", photos.paris, "An opening ceremony along the Seine, a century after Paris last hosted."),
+  game("milano-cortina-2026", 2026, "Winter", "Milano Cortina", "Italy", photos.milan, "Events spread across northern Italy, with ski mountaineering making its debut."),
+  game("la-2028", 2028, "Summer", "Los Angeles", "United States", photos.losAngeles, "LA's third Summer Games, adding flag football, squash, cricket, lacrosse and baseball/softball."),
+  game("brisbane-2032", 2032, "Summer", "Brisbane", "Australia", photos.brisbane, "The Games come to Queensland for the first time."),
+];
